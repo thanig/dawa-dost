@@ -165,6 +165,9 @@ export const R = {
     const names = join(ms.map(label), lang)
     return lang === 'hi' ? `ठीक है, ${names} — ली हुई दर्ज कर ली।` : `Done. Marked ${names} as taken.`
   },
+  takenUndone(m: Medicine, lang: T): string {
+    return lang === 'hi' ? `ठीक है, ${label(m)} — "ले ली" हटा दिया।` : `Okay, ${label(m)} is no longer marked as taken.`
+  },
   confirmFinished(m: Medicine, lang: T): string {
     return lang === 'hi'
       ? `क्या ${label(m)} ख़त्म हो गई? केमिस्ट को रीफ़िल का संदेश भेजूँ? हाँ या ना?`
@@ -175,6 +178,12 @@ export const R = {
   },
   unclear(lang: T): string {
     return lang === 'hi' ? 'माफ़ कीजिए, समझ नहीं आया। दोबारा बोलिए।' : "Sorry, I didn't understand. Please say it again."
+  },
+  /** Empty transcript: not a failure — nothing was said (or mock mic had no phrase chosen). */
+  nothingHeard(lang: T, mockHint: boolean): string {
+    const base = lang === 'hi' ? 'कुछ सुनाई नहीं दिया। माइक दबाकर फिर से बोलिए।' : "I didn't hear anything. Hold the mic and try again."
+    if (!mockHint) return base
+    return lang === 'hi' ? `${base} (डेमो: पहले नीचे Mock mic में वाक्य चुनिए।)` : `${base} (Demo: choose a phrase in Mock mic first.)`
   },
   fallback(lang: T): string {
     return lang === 'hi'

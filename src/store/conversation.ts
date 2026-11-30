@@ -63,6 +63,17 @@ export async function handleTranscript(text: string, via: Via, opts: HandleOpts 
       if (handled) return
     }
 
+    // Nothing said: a gentle "try again", not an "I didn't understand" failure.
+    if (!trimmed) {
+      const st = getApp()
+      const lang: TemplateLang = st.conv.lang ?? (st.patient.language === 'en' ? 'en' : 'hi')
+      const mockHint = via === 'voice' && opts.provider === 'mock'
+      const reply: Reply = { kind: 'info', text: R.nothingHeard(lang, mockHint), lang, medicineIds: [], buttons: [] }
+      st.set({ lastReply: reply, busy: false })
+      await speakReply(reply)
+      return
+    }
+
     const now = demoNow()
     const st = getApp()
     const result = await runPipeline({
@@ -159,6 +170,36 @@ export function markTaken(medicineIds: string[], timeOfDay?: TimeOfDay): void {
     log[key] = { status: 'taken', at: now }
   }
   s.set({ doseLog: log })
+}
+
+/** Patient tapped "Taken" on one dose card. */
+export function markDoseTaken(doseKey: string, medicineId: string): void {
+  const s = getApp()
+  const m = medicineById(medicineId)
+  if (!m || m.status !== 'verified') return
+  tts.stop()
+  s.set({ doseLog: { ...s.doseLog, [doseKey]: { status: 'taken', at: demoNow() } } })
+  const lang: TemplateLang = s.conv.lang ?? (s.patient.language === 'en' ? 'en' : 'hi')
+  const text = R.takenDone([m], lang)
+  addTurn({ at: demoNow(), speaker: 'patient', text: `✓ ${label(m)}`, lang, via: 'tap' })
+  addTurn({ at: demoNow(), speaker: 'dawadost', text, lang })
+  void tts.speak(text, lang)
+}
+
+/** Undo an accidental "Taken" (from a tap, voice or the reminder): the dose goes back to due / unconfirmed. */
+export function undoDoseTaken(doseKey: string, medicineId: string): void {
+  const s = getApp()
+  const m = medicineById(medicineId)
+  if (!m || s.doseLog[doseKey]?.status !== 'taken') return
+  tts.stop()
+  const { [doseKey]: _removed, ...log } = s.doseLog
+  void _removed
+  s.set({ doseLog: log })
+  const lang: TemplateLang = s.conv.lang ?? (s.patient.language === 'en' ? 'en' : 'hi')
+  const text = R.takenUndone(m, lang)
+  addTurn({ at: demoNow(), speaker: 'patient', text: `↺ ${label(m)}`, lang, via: 'tap' })
+  addTurn({ at: demoNow(), speaker: 'dawadost', text, lang })
+  void tts.speak(text, lang)
 }
 
 let playing: HTMLAudioElement | null = null

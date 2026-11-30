@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { MicButton } from '../components/MicButton'
 import { MockPicker } from '../components/MockPicker'
 import { DoseList } from '../components/DoseList'
@@ -15,6 +15,15 @@ export function PatientHome() {
   const sttProvider = useApp((s) => s.config.stt)
   const mockStt = useApp((s) => s.demo.mockStt)
   const now = useNow(15000)
+  const lastReply = useApp((s) => s.lastReply)
+  const answerRef = useRef<HTMLDivElement>(null)
+
+  // Bring each new answer into view (clear of the sticky header and mic dock).
+  useEffect(() => {
+    if (!lastReply) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    answerRef.current?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' })
+  }, [lastReply])
 
   // Warm Wispr while the patient screen is open.
   useEffect(() => {
@@ -29,7 +38,7 @@ export function PatientHome() {
         <p className="text-lg font-bold text-ink-2 tabular-nums">{formatClock(now, 'hi')}</p>
       </div>
 
-      <div className="mt-3 space-y-3">
+      <div ref={answerRef} className="mt-3 scroll-mt-44 scroll-mb-72 space-y-3">
         <HeardLine />
         <ReplyBubble />
       </div>
@@ -46,10 +55,10 @@ export function PatientHome() {
 
       {/* Primary action, docked at the bottom */}
       <div className="sticky bottom-0 z-10 -mx-4 mt-2 border-t border-line bg-paper/95 px-4 pt-1 pb-[max(env(safe-area-inset-bottom),0.75rem)] backdrop-blur">
-        <MicButton />
-        <div className="mt-2 space-y-2">
-          <TypeBox autoOpen={showFallback} />
-          <MockPicker />
+        <MicButton dock />
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <TypeBox autoOpen={showFallback} slim />
+          <MockPicker slim />
         </div>
       </div>
     </div>

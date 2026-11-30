@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import type { Food, Medicine, ReviewableField, TimeOfDay, VerifierRole } from '../../shared/types'
 import { canVerify } from '../domain/chemist'
 import { SLOT_TIMES, deriveSchedule } from '../domain/schedule'
@@ -55,6 +55,7 @@ export function MedicineEditor<T extends Medicine>({ initial, linked, onChange, 
   const fieldCls = (f?: ReviewableField) =>
     `mt-1 min-h-14 w-full rounded-xl border-2 px-3 text-lg ${f && review(f) ? 'border-danger bg-review' : 'border-line bg-card'}`
   const check = canVerify(card, name)
+  const hintId = `verify-hint-${useId()}`
 
   const text = (label: string, key: 'name' | 'strength' | 'dose' | 'purpose', placeholder = '') => (
     <label className="block">
@@ -182,10 +183,14 @@ export function MedicineEditor<T extends Medicine>({ initial, linked, onChange, 
           </select>
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name, e.g. Ramesh" className="min-h-14 min-w-0 rounded-xl border-2 border-line bg-card px-3 text-lg" aria-label="Verifier name" />
         </div>
-        {tried && !check.ok && (
-          <ul className="mt-2 list-disc pl-6 text-base text-danger-2" role="alert">
-            {check.problems.map((p) => <li key={p}>{p}</li>)}
-          </ul>
+        {/* Always say why Verify is unavailable; turns red (and is announced) once they try anyway. */}
+        {!check.ok && (
+          <div id={hintId} className={`mt-2 text-base ${tried ? 'text-danger-2' : 'text-ink-2'}`} role={tried ? 'alert' : undefined}>
+            <p className="font-bold">To verify:</p>
+            <ul className="list-disc pl-6">
+              {check.problems.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </div>
         )}
         <div className="mt-2 flex gap-2">
           <button
@@ -196,6 +201,7 @@ export function MedicineEditor<T extends Medicine>({ initial, linked, onChange, 
               onVerify(card, role, name)
             }}
             aria-disabled={!check.ok}
+            aria-describedby={check.ok ? undefined : hintId}
             className={`min-h-14 flex-1 rounded-xl text-lg font-extrabold ${check.ok ? 'bg-accent text-paper' : 'bg-line text-ink-2'}`}
           >
             ✓ {verifyLabel} as {ROLES.find((r) => r[0] === role)![1]}

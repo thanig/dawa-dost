@@ -108,7 +108,7 @@ export function ReplyBubble() {
           <span aria-hidden>↻ </span>दोबारा · Repeat
         </button>
         {reply.buttons.includes('play_recording') && focus && (focus.recording || focus.recordingTranscript) && (
-          <button onClick={() => void playRecording(focus.id)} className="min-h-14 flex-1 rounded-2xl bg-accent px-3 font-bold text-paper">
+          <button onClick={() => void playRecording(focus.id)} className="min-h-14 flex-1 rounded-2xl border-2 border-accent bg-card px-3 font-bold text-accent-2">
             <span aria-hidden>▶ </span>केमिस्ट की रिकॉर्डिंग · Chemist's recording
             {focus.recordingIsSample && !focus.recording && <span className="block text-sm font-medium opacity-90">sample recording (read aloud)</span>}
           </button>

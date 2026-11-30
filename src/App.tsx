@@ -15,11 +15,13 @@ export function App() {
   const hydrated = useApp((s) => s.hydrated)
   const role = useApp((s) => s.role)
   const demoOpen = useApp((s) => s.demoOpen)
+  // Full-screen overlays (emergency, reminder) are modal: the app behind them can't be reached by keyboard or screen reader.
+  const overlay = useApp((s) => !!s.emergency || !!s.reminder)
   if (!hydrated) return <div className="p-8 text-center text-ink-2">Loading…</div>
   return (
     <div className="mx-auto flex min-h-dvh max-w-[480px] flex-col">
-      <Header />
-      <main className="flex flex-1 flex-col px-4">{role === 'patient' ? (
+      <Header inert={overlay} />
+      <main inert={overlay} className="flex flex-1 flex-col px-4">{role === 'patient' ? (
           <Patient />
         ) : (
           <Suspense fallback={<p className="py-8 text-center text-ink-2">Loading…</p>}>
@@ -56,7 +58,7 @@ function Patient() {
   )
 }
 
-function Header() {
+function Header({ inert }: { inert: boolean }) {
   const role = useApp((s) => s.role)
   const offline = useApp((s) => s.offline)
   const set = useApp((s) => s.set)
@@ -70,7 +72,7 @@ function Header() {
     }
   }
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-paper/95 px-4 pt-[max(env(safe-area-inset-top),0.5rem)] pb-2 backdrop-blur">
+    <header inert={inert} className="sticky top-0 z-20 border-b border-line bg-paper/95 px-4 pt-[max(env(safe-area-inset-top),0.5rem)] pb-2 backdrop-blur">
       <div className="flex items-center justify-between gap-3">
         <button onClick={onLogo} className="flex min-h-14 items-center gap-2 text-left" aria-label="DawaDost">
           <LogoMark />

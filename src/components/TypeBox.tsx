@@ -2,19 +2,22 @@ import { useEffect, useRef, useState } from 'react'
 import { handleTranscript } from '../store/conversation'
 import { useApp } from '../store/store'
 
-export function TypeBox({ autoOpen = false }: { autoOpen?: boolean }) {
+/** `slim`: shares a row with the mock picker while collapsed; takes the full row once open. */
+export function TypeBox({ autoOpen = false, slim = false }: { autoOpen?: boolean; slim?: boolean }) {
   const [opened, setOpen] = useState(false)
   const open = opened || autoOpen // derived, no syncing effect
   const [text, setText] = useState('')
   const busy = useApp((s) => s.busy)
   const ref = useRef<HTMLInputElement>(null)
+  // Focus only when the user opened it. Auto-opening after failures must not grab focus:
+  // on phones that pops the keyboard and scrolls the answer out of view.
   useEffect(() => {
-    if (open) ref.current?.focus()
-  }, [open])
+    if (opened) ref.current?.focus()
+  }, [opened])
   if (!open)
     return (
-      <button onClick={() => setOpen(true)} className="min-h-14 w-full rounded-2xl font-bold text-accent-2 underline decoration-2 underline-offset-4">
-        <span aria-hidden>⌨ </span>लिखकर पूछें · Type instead
+      <button onClick={() => setOpen(true)} className={`${slim ? 'min-h-12 shrink-0 px-1 text-left leading-tight' : 'min-h-14 w-full'} rounded-2xl font-bold text-accent-2 underline decoration-2 underline-offset-4`}>
+        <span aria-hidden>⌨ </span>लिखकर पूछें{slim ? <br /> : ' · '}Type instead
       </button>
     )
   return (

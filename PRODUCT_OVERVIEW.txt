@@ -1,0 +1,187 @@
+DawaDost (दवादोस्त) - "Medicine Friend"
+Product overview for pitch deck
+==========================================================
+
+ONE-LINER
+---------
+DawaDost is a voice-first medicine companion for Indian patients. A chemist,
+doctor or caregiver verifies the prescription once. After that, the patient
+can ask about their medicines by voice, in Hindi, Hinglish or English, and
+gets spoken answers built only from that verified record.
+
+
+THE PROBLEM
+-----------
+- Elderly and low-literacy patients often take several medicines a day and
+  can't read the prescription or the strip labels.
+- They identify their medicines by nickname, purpose or look ("the sugar
+  tablet", "the red strip one"), not by drug name.
+- Instructions from the chemist are given once, verbally, and forgotten.
+- Wrong timing, missed doses, stopping a medicine on their own and not
+  recognising an emergency all put the patient at risk.
+- Family caregivers often live elsewhere and can't check in every day.
+
+
+THE SOLUTION
+------------
+A phone app with two sides:
+
+1. Chemist / doctor / caregiver side (set up once)
+   - Photograph the prescription. AI reads it into a card per medicine.
+   - Every card starts as UNVERIFIED. Anything the AI couldn't read clearly
+     is flagged in red, and the card can't be verified until it's fixed.
+   - The chemist can record a voice note ("take this one after food, the
+     white round tablet in the red strip"). The app shows exactly which
+     fields the voice note would change, and the chemist accepts each change.
+   - Add the patient's own words for each medicine ("sugar wali goli"),
+     plus the strip and tablet look and a photo of the strip.
+   - Verify with role and name, e.g. "Verified by Chemist Ramesh".
+
+2. Patient side (everyday use)
+   - Hold the mic and ask, the way people really talk:
+       "Red strip wali sugar ki goli kab leni hai?"
+       "When should I take my cholesterol tablet?"
+       "Mujhe abhi kaunsi dawa leni hai?" (which medicine now?)
+       "Chemist ne jo samjhaya tha woh phir se sunao" (replay the chemist)
+   - DawaDost answers aloud, with a photo of the strip on screen.
+   - It can play back the chemist's original voice note.
+   - "Simple explanation" button gives a plain-language reason for the
+     medicine.
+   - If it isn't sure which medicine is meant, it shows the photos and
+     asks: "1st or 2nd?"
+   - Typing and tapping work as well as voice.
+
+
+KEY FEATURES
+------------
+Voice Q&A in Hindi, Hinglish and English
+  - Understands Devanagari, romanised Hindi and English, and mixes of them.
+  - Matches medicines by name, nickname, purpose or appearance.
+  - Answers in the language the patient spoke.
+
+Dose reminders
+  - Spoken reminder at each dose time, with the strip photo.
+  - Patient replies by voice: "le li" (taken), "baad mein" (later, 15 min
+    snooze), "khatam ho gayi" (finished).
+  - "Finished" automatically sends a refill SMS to the chemist.
+  - Doses not confirmed within 30 minutes are marked Unconfirmed.
+  - Daily list shows each dose as upcoming, due, taken, snoozed or
+    unconfirmed, plus a history screen.
+
+Emergency safety net
+  - Phrases like chest pain, breathlessness, dizziness, fainting or an
+    accidental double dose are detected in all three language forms,
+    before any AI is involved.
+  - A full-screen red panel appears with a one-tap "Call 108" (ambulance).
+  - The caregiver gets an SMS if the patient says yes, gives an unclear
+    answer, or doesn't respond within 10 seconds.
+  - Nothing dials automatically; the patient stays in control.
+
+Knows its limits
+  - Questions about side effects, missed doses, or stopping or changing a
+    medicine get "Ask your doctor or chemist" plus a Call chemist button.
+  - Medicines that haven't been verified are never answered.
+
+
+WHY PATIENTS CAN TRUST IT (SAFETY BY DESIGN)
+--------------------------------------------
+- Verified record only. Only medicines a chemist, doctor or caregiver has
+  verified are ever used in answers or reminders.
+- The AI never writes dose or timing information. It only works out what
+  the patient is asking and which medicine they mean. Every dose and time
+  sentence is filled in from the verified record using fixed templates.
+- AI explanations that contain any number are rejected, so a dose can't
+  slip in through the "simple explanation".
+- Never identifies a medicine by colour or shape alone. "The red one"
+  always gets a follow-up question, because two medicines can look alike.
+- Emergency detection is rule-based and runs first, so it works even if
+  the AI is slow or unavailable.
+- Works offline from the AI. If the AI provider fails, a built-in
+  rule-based interpreter takes over automatically.
+- SMS can only go to the patient's registered caregiver and chemist
+  numbers.
+- A disclaimer is always shown and spoken once: DawaDost explains the
+  verified prescription; it does not replace the doctor.
+
+
+WHO IT'S FOR
+------------
+- Patients: elderly people and people with chronic conditions (diabetes,
+  blood pressure, cholesterol, thyroid, acidity) on several daily
+  medicines, especially those who prefer speaking to reading.
+- Caregivers: family members, often living elsewhere, who want to know
+  the patient is taking medicines and to be alerted in an emergency.
+- Chemists and doctors: a way to hand over clear, lasting instructions
+  that the patient can replay, and to receive refill requests.
+
+
+DEMO STORY (about 3 minutes)
+----------------------------
+Patient: Kamla Devi. Caregiver: her son Raju. Chemist: Ramesh.
+Medicines: Metformin (sugar), Amlodipine (BP), Atorvastatin (cholesterol),
+Pantoprazole (acidity).
+
+1. Chemist uploads the prescription. Four Unverified cards appear;
+   Pantoprazole's food instruction is flagged red. The chemist records a
+   voice note, reviews the highlighted change, applies it, and verifies:
+   "Verified by Chemist Ramesh".
+2. Kamla asks: "Red strip wali goli kab leni hai?" DawaDost: "2 of your
+   medicines are in red strips. 1st: Metformin, for sugar. 2nd:
+   Amlodipine, for BP. Which one?" She says "Doosri wali" (the second).
+   DawaDost: "Amlodipine 5mg: 1 tablet, morning 8:30."
+3. In English: "When should I take my cholesterol tablet?" DawaDost
+   confirms ("Atorvastatin 10mg, pink oval tablet?"), she says yes, and it
+   answers: "1 tablet at 9:30 pm, after food."
+4. At 8:30 pm a spoken reminder appears with the strip photo. She says
+   "le li" and the dose is marked Taken.
+5. "Kya main sugar wali goli band kar sakti hoon?" (Can I stop the sugar
+   tablet?) DawaDost: "Ask your doctor or chemist", with a Call chemist
+   button.
+6. "Seene mein dard ho raha hai" (I have chest pain). Red emergency
+   screen with Call 108. No reply within 10 seconds, so Raju gets an SMS:
+   "DawaDost alert: Kamla Devi may need help... Please call now."
+
+
+HOW IT WORKS (TECHNOLOGY)
+-------------------------
+- Mobile-first web app (React, TypeScript); opens in the phone browser,
+  no install needed. Data is stored on the device.
+- Speech-to-text: Wispr (supports a custom vocabulary of the patient's
+  medicine names and nicknames).
+- AI understanding and prescription reading: Anthropic Claude as the
+  primary model, with OpenAI and Google Gemini as drop-in alternatives.
+- Speech output: the phone's built-in text-to-speech.
+- SMS: Twilio.
+- Hosting: Vercel (serverless). API keys stay on the server and never
+  reach the phone.
+- Pipeline for every question:
+    voice -> text -> emergency check -> unverified-medicine check
+    -> AI works out intent + medicine -> conversation logic
+    -> answer built from the verified record -> spoken reply
+- Runs fully end-to-end in a demo mode without any API keys.
+
+
+CURRENT STATUS
+--------------
+- Working hackathon prototype, deployed:
+  https://dawa-dost-two.vercel.app
+- Built: chemist verification flow, patient voice Q&A, reminders, refill
+  SMS, emergency flow, history, demo controls.
+- Automated tests cover the conversation logic, chemist flow and API
+  safety checks (36 tests passing).
+- Not yet done:
+  - Real AI, speech and SMS providers are wired in but haven't been tested
+    with live keys; the live demo currently runs in demo (mock) mode.
+  - Not yet tested on real Android or iPhone devices.
+  - SMS to Indian numbers needs DLT registration with Twilio.
+  - No rate limiting on the AI endpoint yet; needed before public use.
+
+
+ROADMAP IDEAS
+-------------
+- More Indian languages. The data model already includes Kannada, Tamil
+  and Telugu; spoken replies currently exist for Hindi and English.
+- Field pilots with chemists and real patients on low-end Android phones.
+- Caregiver view: adherence summary and alerts for missed doses.
+- Chemist dashboard for refill requests across many patients.
+- WhatsApp or IVR (phone call) access for patients without smartphones.
