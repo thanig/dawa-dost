@@ -1,4 +1,8 @@
 // Mic capture: MediaRecorder (webm/opus on Chrome, mp4/aac on Safari) + AnalyserNode for the waveform.
+// In mock STT mode the text comes from the demo picker, so the mic is never opened: nothing to record,
+// and a screen recorder (e.g. for a demo video) keeps the microphone. The waveform animates on its own.
+import { useRealStt } from '../providers'
+
 let stream: MediaStream | null = null
 let ctx: AudioContext | null = null
 let analyser: AnalyserNode | null = null
@@ -21,6 +25,7 @@ export function audioContext(): AudioContext | null {
 export async function initAudio(): Promise<boolean> {
   const c = audioContext()
   if (c && c.state === 'suspended') await c.resume().catch(() => undefined)
+  if (!useRealStt()) return true
   if (stream && stream.getAudioTracks().some((t) => t.readyState === 'live')) return true
   if (!navigator.mediaDevices?.getUserMedia) return false
   try {
@@ -51,6 +56,7 @@ function pickMime(): string | undefined {
 }
 
 export async function startRecording(): Promise<boolean> {
+  if (!useRealStt()) return true // mock STT: pretend to listen, no mic
   if (!hasMic()) {
     const ok = await initAudio()
     if (!ok) return false

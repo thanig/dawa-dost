@@ -60,7 +60,7 @@ serverless functions in `/api` and never reach the browser.
 
 Everything runs end-to-end without keys:
 
-- **Mock STT** — the mic still records (proves permission + waveform) but the text comes from the
+- **Mock STT** — the microphone is never opened (so screen recorders keep it); the text comes from the
   "Mock mic" picker under the mic (scripted utterances 1–11 + follow-ups) or the Demo controls.
 - **Mock LLM** — a deterministic rule-based interpreter (`src/conversation/mockInterpret.ts`) that handles
   Devanagari, romanised Hindi and English. It is also the automatic **fallback** whenever a real provider

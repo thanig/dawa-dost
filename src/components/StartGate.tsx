@@ -10,6 +10,7 @@ import { addTurn, demoNow, getApp, useApp } from '../store/store'
 export function StartGate() {
   const started = useApp((s) => s.started)
   const name = useApp((s) => s.patient.name)
+  const realStt = useApp((s) => s.config.stt === 'wispr' && !s.demo.mockStt)
   const [working, setWorking] = useState(false)
   if (started) return null
   const start = () => {
@@ -51,7 +52,7 @@ export function StartGate() {
           className="mt-8 min-h-20 w-full rounded-3xl bg-accent text-2xl font-extrabold text-paper shadow-[0_6px_0_0_#0a4635] active:translate-y-1 active:shadow-[0_2px_0_0_#0a4635]"
         >
           शुरू करें · Start DawaDost
-          <span className="block text-base font-medium opacity-90">turns on sound & microphone</span>
+          <span className="block text-base font-medium opacity-90">{realStt ? 'turns on sound & microphone' : 'turns on sound'}</span>
         </button>
       </div>
     </div>
