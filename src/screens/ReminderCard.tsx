@@ -20,7 +20,7 @@ export function ReminderCard() {
   if (!meds.length) return null
   return (
     <div role="dialog" aria-modal="true" aria-labelledby="rem-title" className="fixed inset-0 z-40 flex justify-center bg-paper">
-      <div className="flex w-full max-w-[480px] flex-col gap-3 overflow-y-auto p-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
+      <div className="flex w-full max-w-[480px] flex-col gap-3 overflow-y-auto p-5 [&>*]:shrink-0 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1rem)]">
         <p className="text-lg font-bold text-saffron">⏰ {formatTime(doses[0]!.time, 'hi')} · {formatTime(doses[0]!.time, 'en')}</p>
         <h1 id="rem-title" className="font-display text-4xl leading-tight font-extrabold">
           दवा का समय
@@ -43,10 +43,10 @@ export function ReminderCard() {
             <button onClick={() => void reminderFinished()} className="min-h-16 rounded-2xl border-2 border-ink text-lg font-bold">ख़त्म हो गई · Finished</button>
           </div>
         </div>
-        <div className="mt-1 rounded-3xl bg-paper-2 p-2">
-          <MicButton compact />
+        <div className="mt-1 space-y-2">
+          <MicButton />
           <p className="text-center text-base text-ink-2">बोलिए: “ले ली”, “बाद में”, “ख़त्म हो गई”</p>
-          <MockPicker />
+          <MockPicker slim />
         </div>
       </div>
     </div>

@@ -33,6 +33,7 @@ export function checkReminders(): void {
   const keys = due.map((d) => d.key)
   s.set({
     reminder: { doseKeys: keys, shownAt: Date.now() },
+    lastTranscript: undefined, // the reminder shows only what is said after it opens
     remindedKeys: [...s.remindedKeys, ...due.map((d) => remindKey(d.key, d.snoozedUntil))].slice(-200),
   })
   const meds = [...new Set(due.map((d) => d.medicineId))].map((id) => medicineById(id)!).filter(Boolean)

@@ -23,7 +23,7 @@ export function EmergencyPanel() {
   if (!e) return null
   return (
     <div role="alertdialog" aria-modal="true" aria-labelledby="em-title" className="fixed inset-0 z-50 flex justify-center bg-danger text-white">
-      <div className="flex w-full max-w-[480px] flex-col gap-4 overflow-y-auto p-5 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)]">
+      <div className="flex w-full max-w-[480px] flex-col gap-4 overflow-y-auto p-5 [&>*]:shrink-0 pt-[max(env(safe-area-inset-top),1.25rem)] pb-[max(env(safe-area-inset-bottom),1.25rem)]">
         <h1 id="em-title" className="font-display text-4xl leading-tight font-extrabold">
           क्या आपको इमरजेंसी है?
           <span className="block text-2xl font-bold opacity-95">Is this an emergency?</span>
@@ -62,9 +62,7 @@ export function EmergencyPanel() {
           )}
         </div>
 
-        <div className="rounded-3xl bg-paper p-3 text-ink">
-          <MicButton compact />
-        </div>
+        <MicButton />
       </div>
     </div>
   )

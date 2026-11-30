@@ -51,7 +51,7 @@ export function ReplyBubble() {
       </div>
 
       {isChoice ? (
-        <div className={`mt-3 grid gap-3 ${reply.choices!.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+        <div data-tap className={`mt-3 grid gap-3 ${reply.choices!.length === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
           {reply.choices!.map((id, i) => {
             const m = byId(id)
             if (!m) return null
@@ -86,7 +86,7 @@ export function ReplyBubble() {
       )}
 
       {reply.yesNo && (
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div data-tap className="mt-3 grid grid-cols-2 gap-3">
           <button onClick={() => void answerYesNo(true)} disabled={busy} className="min-h-16 rounded-2xl bg-accent text-xl font-extrabold text-paper">
             हाँ · Yes
           </button>
