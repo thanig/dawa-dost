@@ -63,7 +63,11 @@ function Header({ inert }: { inert: boolean }) {
   const offline = useApp((s) => s.offline)
   const set = useApp((s) => s.set)
   const taps = useRef<number[]>([])
+  // Tapping the logo/name always goes to the patient's Home screen (from Chemist, History, anywhere).
+  // Five quick taps still open the Demo controls.
   const onLogo = () => {
+    set({ role: 'patient', patientTab: 'home' })
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     const now = Date.now()
     taps.current = [...taps.current.filter((t) => now - t < 2000), now]
     if (taps.current.length >= 5) {
@@ -74,7 +78,7 @@ function Header({ inert }: { inert: boolean }) {
   return (
     <header inert={inert} className="sticky top-0 z-20 border-b border-line bg-paper/95 px-4 pt-[max(env(safe-area-inset-top),0.5rem)] pb-2 backdrop-blur">
       <div className="flex items-center justify-between gap-3">
-        <button onClick={onLogo} className="flex min-h-14 items-center gap-2 text-left" aria-label="DawaDost">
+        <button onClick={onLogo} className="flex min-h-14 items-center gap-2 text-left" aria-label="DawaDost — होम · Home">
           <LogoMark />
           <span className="leading-tight">
             <span className="font-display block text-2xl font-extrabold tracking-tight text-accent-2">DawaDost</span>

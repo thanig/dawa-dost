@@ -18,6 +18,17 @@ Live demo: https://dawa-dost-two.vercel.app (open on a phone; tap **Start DawaDo
 - Side effects, missed doses, stopping/changing a medicine → "ask your doctor or chemist" + Call chemist.
 - Prescription fields the extractor couldn't read are flagged red and block verification.
 
+## Run with Docker (one command)
+
+```bash
+docker compose up --build      # then open http://localhost:3000
+```
+
+No keys and no `.env` are needed: every provider runs in mock mode. To try real providers, copy
+`.env.example` to `.env` and fill it in before `docker compose up` (Compose reads it automatically).
+The image builds the app and serves it, plus the `/api` functions, from one small Node server
+(`server/index.ts`) on port 3000.
+
 ## Setup
 
 ```bash
@@ -90,6 +101,7 @@ src/store/         Zustand store (IndexedDB), conversation glue, reminders, emer
 src/providers/     STT / LLM / TTS / SMS adapters (mock + remote) with automatic fallback
 src/audio/         MediaRecorder + waveform, 16 kHz WAV conversion for Wispr
 api/               Vercel functions: config, llm, transcribe, warmup, sms
+server/            production server for Docker (serves dist/ + /api on port 3000)
 ```
 
 See `PROGRESS.md` for status and known issues.

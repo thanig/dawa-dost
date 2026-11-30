@@ -1,0 +1,25 @@
+# Start the app:  docker compose up --build   ->   http://localhost:3000
+# No keys or .env needed: everything runs in mock mode. To try real providers, copy .env.example to
+# .env and fill it in; Compose reads .env automatically for the ${...} values below.
+services:
+  dawadost:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      STT_PROVIDER: ${STT_PROVIDER:-mock}
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      SMS_PROVIDER: ${SMS_PROVIDER:-mock}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      TWILIO_FROM: ${TWILIO_FROM:-}
+      DEMO_CAREGIVER_PHONE: ${DEMO_CAREGIVER_PHONE:-}
+      DEMO_CHEMIST_PHONE: ${DEMO_CHEMIST_PHONE:-}
+    restart: unless-stopped
